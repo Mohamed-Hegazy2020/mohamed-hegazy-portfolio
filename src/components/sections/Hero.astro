@@ -1,9 +1,10 @@
 ---
 /**
  * Hero — #home (website-structure.md §3.1; design-system.md §6, §16; previews 10, 17, 20).
- * Desktop: text 1.2fr | photo 1fr, gap 72. Photo frame 440 × 480, radius 20, with an offset outline
- * and the floating "9+ years / of .NET development" card. Tablet: 60 / 40, no floating card. Mobile: photo
- * 176 × 176 on top, no outline or floating card, buttons full width.
+ * Desktop: text 1.2fr | photo 1fr, gap 72. Photo frame 440 × 480, radius 20. Tablet: 60 / 40.
+ * Mobile: photo 176 × 176 on top, buttons full width.
+ * The design's offset outline and floating "9+ years" card were removed by the owner after Phase 11
+ * (the outline looked like the photo had slipped out of its frame; "9+ years" is already in the intro).
  * Photos (P7): light photo in light theme; transparent photo on the surface colour in dark theme.
  * Both are lazy, so the hidden one (display: none) is never downloaded.
  */
@@ -15,7 +16,6 @@ import Icon from '../ui/Icon.astro';
 import IconButton from '../ui/IconButton.astro';
 
 const { person, ui } = content;
-const years = ui.about.facts[0];
 const widths = [176, 352, 440, 660, 880];
 const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
 ---
@@ -68,13 +68,6 @@ const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
         />
       </div>
 
-      <div class="hero__badge">
-        <span class="hero__badge-icon" aria-hidden="true"><Icon name="briefcase" size={20} /></span>
-        <span class="hero__badge-text">
-          <span class="hero__badge-value">{years.value}</span>
-          <span class="hero__badge-label t-caption">{years.label}</span>
-        </span>
-      </div>
     </div>
   </div>
 </section>
@@ -131,22 +124,10 @@ const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
     color: var(--color-text-secondary);
   }
 
-  /* Photo frame + offset outline (behind) + floating card. */
+  /* Photo frame. No offset outline and no floating card (owner decisions after Phase 11). */
   .hero__photo {
-    position: relative;
-    isolation: isolate;
     justify-self: end;
     inline-size: min(100%, 440px);
-  }
-
-  .hero__photo::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    transform: translate(20px, 20px);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-xl);
   }
 
   .hero__frame {
@@ -163,46 +144,6 @@ const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
     object-fit: cover;
   }
 
-  .hero__badge {
-    position: absolute;
-    inset-inline-start: -32px;
-    inset-block-end: var(--space-8);
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .hero__badge-icon {
-    display: grid;
-    place-items: center;
-    inline-size: 36px;
-    block-size: 36px;
-    border-radius: var(--radius-sm);
-    background: var(--color-badge-bg);
-    color: var(--color-badge-text);
-  }
-
-  .hero__badge-text {
-    display: grid;
-  }
-
-  .hero__badge-value {
-    font-size: var(--text-body-l-size);
-    line-height: 20px;
-    font-weight: 600;
-    color: var(--color-text-heading);
-  }
-
-  .hero__badge .hero__badge-label {
-    line-height: 16px;
-    color: var(--color-text-secondary);
-  }
-
   /* Tablet: 60 / 40. */
   @media (max-width: 1023px) {
     .hero__grid {
@@ -213,14 +154,9 @@ const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
     .hero__photo {
       inline-size: 100%;
     }
-
-    /* The smaller photo would have the card over the chin: show it only from 1024 px (owner decision, after Phase 11). */
-    .hero__badge {
-      display: none;
-    }
   }
 
-  /* Mobile: one column, photo 176 × 176 on top, no outline or floating card, buttons full width. */
+  /* Mobile: one column, photo 176 × 176 on top, buttons full width. */
   @media (max-width: 639px) {
     .hero__grid {
       grid-template-columns: minmax(0, 1fr);
@@ -231,10 +167,6 @@ const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
       order: -1;
       justify-self: start;
       inline-size: 176px;
-    }
-
-    .hero__photo::before {
-      display: none;
     }
 
     .hero__frame {
