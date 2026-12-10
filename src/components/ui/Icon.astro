@@ -1,0 +1,41 @@
+---
+/**
+ * Outline icon (Lucide style): 24 grid, stroke 1.75, round caps, currentColor.
+ * Always decorative (aria-hidden). Give the parent control its accessible name.
+ */
+import { DIRECTIONAL_ICONS, icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: 14 | 16 | 18 | 20 | 24 | 32;
+  strokeWidth?: number;
+  class?: string;
+}
+
+const { name, size = 18, strokeWidth = 1.75, class: className } = Astro.props;
+
+const classes = ['icon', DIRECTIONAL_ICONS.has(name) && 'icon--directional', className].filter(Boolean).join(' ');
+
+// Only the opening <svg …> tag is rewritten; inner shapes (e.g. <rect width=…>) must stay untouched.
+const source = icons[name].replace(/<!--[\s\S]*?-->/g, '').trim();
+const openTag = source.match(/<svg[^>]*>/)?.[0] ?? '<svg>';
+const newOpenTag = openTag
+  .replace(/\s(class|width|height|stroke-width)="[^"]*"/g, '')
+  .replace(
+    '<svg',
+    `<svg class="${classes}" width="${size}" height="${size}" stroke-width="${strokeWidth}" aria-hidden="true" focusable="false"`,
+  );
+const svg = source.replace(openTag, newOpenTag);
+---
+
+<Fragment set:html={svg} />
+
+<style is:global>
+  .icon {
+    flex: none;
+  }
+
+  [dir='rtl'] .icon--directional {
+    transform: scaleX(-1);
+  }
+</style>

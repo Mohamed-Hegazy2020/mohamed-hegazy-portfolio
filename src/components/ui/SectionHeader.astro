@@ -1,0 +1,50 @@
+---
+/**
+ * Section header pattern (design-system.md §9): 24 × 2 accent line + overline (link colour) → H2
+ * → optional subtitle (Body L, secondary, max 680). 48 px below.
+ * `id` goes on the <h2> so the section can use aria-labelledby.
+ */
+interface Props {
+  overline: string;
+  title: string;
+  subtitle?: string;
+  id: string;
+}
+
+const { overline, title, subtitle, id } = Astro.props;
+---
+
+<header class="section-header">
+  <p class="section-header__overline t-overline">
+    <span class="section-header__line" aria-hidden="true"></span>
+    {overline}
+  </p>
+  <h2 class="t-h2" id={id}>{title}</h2>
+  {subtitle && <p class="section-header__subtitle t-body-l">{subtitle}</p>}
+</header>
+
+<style is:global>
+  .section-header {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-end: var(--space-12);
+  }
+
+  .section-header__overline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-link);
+  }
+
+  .section-header__line {
+    inline-size: 24px;
+    block-size: 2px;
+    background-color: var(--color-accent);
+  }
+
+  .section-header__subtitle {
+    max-inline-size: var(--reading-max);
+    color: var(--color-text-secondary);
+  }
+</style>

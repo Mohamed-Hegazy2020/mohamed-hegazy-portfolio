@@ -1,0 +1,108 @@
+---
+/**
+ * Chips (design-system.md §11).
+ * - kind="filter": project filter <button> with aria-pressed. h 40, px 16, 14/20 500, pill radius.
+ *   Off: surface + strong border + body text. On: primary background + on-primary text.
+ * - kind="system": Experience "Systems built" link <a> that opens a project. h 34, px 12, radius 8,
+ *   raised background, heading text, arrow in link colour.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = {
+  kind: 'filter' | 'system';
+  pressed?: boolean;
+  href?: string;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'href' | 'class'>;
+
+const { kind, pressed = false, href, class: className, ...attrs } = Astro.props;
+---
+
+{
+  kind === 'filter' ? (
+    <button type="button" class:list={['chip', 'chip--filter', className]} aria-pressed={pressed ? 'true' : 'false'} {...attrs}>
+      <slot />
+    </button>
+  ) : (
+    <a class:list={['chip', 'chip--system', className]} href={href} {...attrs}>
+      <span><slot /></span>
+      <span class="chip__arrow">
+        <Icon name="arrow-right" size={14} />
+      </span>
+    </a>
+  )
+}
+
+<style is:global>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--easing),
+      border-color var(--duration-fast) var(--easing),
+      color var(--duration-fast) var(--easing);
+  }
+
+  .chip--filter {
+    min-block-size: 40px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-body);
+  }
+
+  .chip--filter:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  .chip--filter[aria-pressed='true'] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .chip--system {
+    min-block-size: 34px;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-raised);
+    color: var(--color-text-heading);
+    white-space: normal;
+  }
+
+  .chip--system:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-heading);
+    text-decoration: none;
+  }
+
+  .chip__arrow {
+    display: inline-flex;
+    color: var(--color-link);
+  }
+
+  /*
+   * Touch screens: the tap area grows to at least 44 × 44 (website-structure.md §7) with an invisible
+   * layer, so the chips still look as design-system.md §11 draws them (owner decision, Phase 11, option A).
+   */
+  @media (max-width: 1023px) {
+    .chip {
+      position: relative;
+    }
+
+    .chip::after {
+      content: '';
+      position: absolute;
+      inset-block: min(0px, calc((100% - 44px) / 2));
+      inset-inline: min(0px, calc((100% - 44px) / 2));
+    }
+  }
+</style>

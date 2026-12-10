@@ -1,0 +1,36 @@
+---
+/**
+ * MH monogram (brand-identity.md §3): C on light, D on dark. SVG files used exactly as delivered.
+ * `size` is the width in px (navbar 40, mobile navbar 36, footer 32). The files are 3:2.
+ * Decorative by default (alt=""): it always sits next to the visible name or inside a labelled link.
+ */
+import { assetUrl } from '../../lib/content';
+
+interface Props {
+  size: 32 | 36 | 40;
+  alt?: string;
+}
+
+const { size, alt = '' } = Astro.props;
+const height = Math.round((size * 2) / 3);
+---
+
+<span class="logo" style={`--logo-size: ${size}px`}>
+  <img class="only-light" src={assetUrl('assets/logo/mh-monogram-on-light.svg')} width={size} height={height} alt={alt} />
+  <img class="only-dark" src={assetUrl('assets/logo/mh-monogram-on-dark.svg')} width={size} height={height} alt={alt} />
+</span>
+
+<style is:global>
+  .logo {
+    display: inline-flex;
+    flex: none;
+    /* A parent may set inline-size (e.g. 36 px in the mobile navbar); the height follows the 3:2 ratio. */
+    inline-size: var(--logo-size);
+    aspect-ratio: 3 / 2;
+  }
+
+  .logo img {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+</style>

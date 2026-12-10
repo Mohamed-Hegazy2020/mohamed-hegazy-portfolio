@@ -1,0 +1,208 @@
+/* Mohamed Hegazy Portfolio — design tokens v1.0. Source of truth: docs/design-system.md */
+:root {
+  --font-sans: Inter, 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', Inter, system-ui, sans-serif;
+  --brand-navy: #14243A;
+  --brand-slate: #365878;
+  --brand-cyan: #19B5C5;
+  --brand-accent-ink: #0B7380;
+  --brand-background: #F5F7FA;
+  --brand-surface: #FFFFFF;
+  --brand-text: #263445;
+  --brand-text-secondary: #5E6D7F;
+  --color-bg-page: #F5F7FA;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-raised: #EEF2F6;
+  --color-border: #DDE3EA;
+  --color-border-strong: #C3CDD8;
+  --color-border-hover: #365878;
+  --color-text-heading: #14243A;
+  --color-text-body: #263445;
+  --color-text-secondary: #5E6D7F;
+  --color-primary: #14243A;
+  --color-primary-hover: #1E3350;
+  --color-primary-pressed: #0E1A2B;
+  --color-on-primary: #FFFFFF;
+  --color-link: #0B7380;
+  --color-link-hover: #096570;
+  --color-accent: #19B5C5;
+  --color-focus: #19B5C5;
+  --color-badge-bg: #E3F6F8;
+  --color-badge-text: #0B5A64;
+  --color-success: #1E7F4E;
+  --color-success-bg: #ECF7F1;
+  --color-error: #B42318;
+  --color-error-bg: #FDF0EE;
+  --color-overlay: rgba(11, 21, 34, 0.60);
+  --text-display-size: 56px;
+  --text-display-line: 64px;
+  --text-display-weight: 700;
+  --text-display-tracking: -0.02em;
+  --text-h1-size: 40px;
+  --text-h1-line: 48px;
+  --text-h1-weight: 700;
+  --text-h1-tracking: -0.02em;
+  --text-h2-size: 32px;
+  --text-h2-line: 40px;
+  --text-h2-weight: 600;
+  --text-h2-tracking: -0.01em;
+  --text-h3-size: 24px;
+  --text-h3-line: 32px;
+  --text-h3-weight: 600;
+  --text-h3-tracking: -0.01em;
+  --text-h4-size: 20px;
+  --text-h4-line: 28px;
+  --text-h4-weight: 600;
+  --text-h4-tracking: 0;
+  --text-body-l-size: 18px;
+  --text-body-l-line: 30px;
+  --text-body-l-weight: 400;
+  --text-body-l-tracking: 0;
+  --text-body-size: 16px;
+  --text-body-line: 26px;
+  --text-body-weight: 400;
+  --text-body-tracking: 0;
+  --text-small-size: 14px;
+  --text-small-line: 22px;
+  --text-small-weight: 400;
+  --text-small-tracking: 0;
+  --text-nav-size: 15px;
+  --text-nav-line: 24px;
+  --text-nav-weight: 500;
+  --text-nav-tracking: 0;
+  --text-button-size: 15px;
+  --text-button-line: 24px;
+  --text-button-weight: 600;
+  --text-button-tracking: 0;
+  --text-caption-size: 13px;
+  --text-caption-line: 18px;
+  --text-caption-weight: 500;
+  --text-caption-tracking: 0;
+  --text-overline-size: 12px;
+  --text-overline-line: 16px;
+  --text-overline-weight: 600;
+  --text-overline-tracking: 0.08em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(20, 36, 58, 0.06), 0 4px 16px rgba(20, 36, 58, 0.06);
+  --shadow-menu: 0 16px 40px rgba(11, 21, 34, 0.25);
+  --shadow-lg: 0 24px 64px rgba(11, 21, 34, 0.35);
+  --container-max: 1200px;
+  --gutter: 32px;
+  --reading-max: 680px;
+  --modal-max: 760px;
+  --navbar-height: 72px;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+  --z-navbar: 100;
+  --z-overlay: 200;
+  --z-modal: 210;
+  --z-menu: 220;
+  color-scheme: light;
+}
+
+/* Dark theme: system preference (when the visitor has not chosen) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg-page: #0B1522;
+    --color-bg-surface: #12202F;
+    --color-bg-raised: #1A2B3D;
+    --color-border: #24364A;
+    --color-border-strong: #35495F;
+    --color-border-hover: #9AA9BA;
+    --color-text-heading: #FFFFFF;
+    --color-text-body: #E6EDF5;
+    --color-text-secondary: #9AA9BA;
+    --color-primary: #2CC6D6;
+    --color-primary-hover: #5BD5E1;
+    --color-primary-pressed: #19B5C5;
+    --color-on-primary: #0B1522;
+    --color-link: #2CC6D6;
+    --color-link-hover: #5BD5E1;
+    --color-accent: #2CC6D6;
+    --color-focus: #2CC6D6;
+    --color-badge-bg: #123A44;
+    --color-badge-text: #2CC6D6;
+    --color-success: #4ADE80;
+    --color-success-bg: #12302A;
+    --color-error: #F97066;
+    --color-error-bg: #3A1C1C;
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 4px 16px rgba(0, 0, 0, 0.25);
+    --shadow-menu: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+
+/* Dark theme: explicit choice from the toggle */
+:root[data-theme="dark"] {
+  --color-bg-page: #0B1522;
+  --color-bg-surface: #12202F;
+  --color-bg-raised: #1A2B3D;
+  --color-border: #24364A;
+  --color-border-strong: #35495F;
+  --color-border-hover: #9AA9BA;
+  --color-text-heading: #FFFFFF;
+  --color-text-body: #E6EDF5;
+  --color-text-secondary: #9AA9BA;
+  --color-primary: #2CC6D6;
+  --color-primary-hover: #5BD5E1;
+  --color-primary-pressed: #19B5C5;
+  --color-on-primary: #0B1522;
+  --color-link: #2CC6D6;
+  --color-link-hover: #5BD5E1;
+  --color-accent: #2CC6D6;
+  --color-focus: #2CC6D6;
+  --color-badge-bg: #123A44;
+  --color-badge-text: #2CC6D6;
+  --color-success: #4ADE80;
+  --color-success-bg: #12302A;
+  --color-error: #F97066;
+  --color-error-bg: #3A1C1C;
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-menu: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+@media (max-width: 767px) {
+:root {
+  --text-display-size: 40px;
+  --text-display-line: 48px;
+  --text-h1-size: 32px;
+  --text-h1-line: 40px;
+  --text-h2-size: 26px;
+  --text-h2-line: 34px;
+  --text-h3-size: 20px;
+  --text-h3-line: 28px;
+}
+}
+
+@media (max-width: 639px) {
+:root { --gutter: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:root { --duration-fast: 0ms; --duration-base: 0ms; }
+}

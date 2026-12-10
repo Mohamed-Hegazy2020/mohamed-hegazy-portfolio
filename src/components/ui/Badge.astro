@@ -1,0 +1,41 @@
+---
+/**
+ * Category badge / "Current" status badge (design-system.md §11).
+ * h 24, px 10, 12/16 600, pill radius, badge tokens. `dot` adds the 6 px accent dot.
+ */
+interface Props {
+  dot?: boolean;
+  class?: string;
+}
+
+const { dot = false, class: className } = Astro.props;
+---
+
+<span class:list={['badge', className]}>
+  {dot && <span class="badge__dot" aria-hidden="true" />}
+  <slot />
+</span>
+
+<style is:global>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 24px;
+    padding-inline: 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    font-size: var(--text-overline-size);
+    line-height: var(--text-overline-line);
+    font-weight: var(--text-overline-weight);
+    white-space: nowrap;
+  }
+
+  .badge__dot {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+  }
+</style>

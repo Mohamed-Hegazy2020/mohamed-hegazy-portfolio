@@ -1,0 +1,96 @@
+---
+/**
+ * Projects — #projects (website-structure.md §3.4; design-system.md §6, §10, §11, §16; preview 13).
+ * Filter chips (All + the 4 approved categories, aria-pressed) · featured row (TIDAL ERP, TIDAL HCM, Smart POS System)
+ * · the other 4 projects. Columns: featured 3 / others 4 (≥ 1280), 3 / 3 (1024–1279), 2 / 2 (640–1023), 1 (< 640).
+ * Filtering (src/scripts/projects.ts) hides cards with the `hidden` attribute and hides a row that ends up empty.
+ */
+import { content } from '../../lib/content';
+import { orderProjects } from '../../lib/projects';
+import ProjectCard from '../ProjectCard.astro';
+import Chip from '../ui/Chip.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const { ui, projects, featuredProjects, projectCategories } = content;
+const ordered = orderProjects(projects, featuredProjects);
+const featured = ordered.filter((p) => featuredProjects.includes(p.id));
+const others = ordered.filter((p) => !featuredProjects.includes(p.id));
+---
+
+<section id="projects" class="section projects" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionHeader overline={ui.projects.label} title={ui.projects.title} subtitle={ui.projects.subtitle} id="projects-title" />
+
+    <div class="projects__filters requires-js" data-project-filters>
+      <Chip kind="filter" pressed data-filter="">{ui.projects.filterAll}</Chip>
+      {
+        projectCategories.map((category) => (
+          <Chip kind="filter" data-filter={category}>
+            {category}
+          </Chip>
+        ))
+      }
+    </div>
+
+    <div class="projects__groups">
+      <div class="projects__grid projects__featured" data-project-group>
+        {featured.map((project) => <ProjectCard project={project} featured />)}
+      </div>
+      <div class="projects__grid projects__others" data-project-group>
+        {others.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initProjectFilter } from '../../scripts/projects';
+  initProjectFilter();
+</script>
+
+<style>
+  .projects__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-8);
+  }
+
+  .projects__groups {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .projects__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .projects__featured {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .projects__others {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1279px) {
+    .projects__others {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .projects__featured,
+    .projects__others {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .projects__featured,
+    .projects__others {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

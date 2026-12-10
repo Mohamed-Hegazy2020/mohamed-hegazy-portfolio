@@ -1,0 +1,304 @@
+---
+/**
+ * Contact form card (website-structure.md §3.8; design-system.md §12; plan Phase 9, I5, I6; previews 05, 15).
+ * - Works without JavaScript: a normal POST to FORM_ENDPOINT, with the browser's own required / email checks.
+ *   With JavaScript (src/scripts/contact-form.ts) it validates, sends with fetch and shows the result in place.
+ * - Name + Email in 2 columns from 640 px; Message full width (5 rows). maxlength 100 / 2000 (I5).
+ * - Honeypot "_gotcha": off screen, out of the tab order and the accessibility tree (I6).
+ * - Each error <p> is shown under its field and linked with aria-describedby only while the field is invalid.
+ * - Failure banner (role="alert") sits above the button; the success box (role="status") replaces the form.
+ * - Privacy caption beside the button from 640 px up (owner decision, preview 15), under it on phones.
+ */
+import { FORM_ENDPOINT } from '../config/site';
+import { content } from '../lib/content';
+import Button from './ui/Button.astro';
+import Card from './ui/Card.astro';
+import Icon from './ui/Icon.astro';
+
+const { ui, person } = content;
+const c = ui.contact;
+
+/** The failure text links its last words to the email address (preview 05). */
+const LINK_TEXT = 'email me directly';
+const failureParts = c.failure.split(LINK_TEXT);
+if (failureParts.length !== 2) throw new Error(`ui.contact.failure must contain "${LINK_TEXT}" once`);
+const [failureBefore, failureAfter] = failureParts;
+
+const fields = [
+  { key: 'name', type: 'text', autocomplete: 'name', maxlength: 100 },
+  { key: 'email', type: 'email', autocomplete: 'email' },
+] as const;
+---
+
+<Card padding="form" class="contact__form">
+  <h3 class="t-h4 contact-form__title" id="contact-form-title">{c.formTitle}</h3>
+
+  <form class="contact-form" action={FORM_ENDPOINT || undefined} method="post" data-contact-form>
+    <div class="contact-form__grid">
+      {
+        fields.map((field) => (
+          <div class="field">
+            <label class="field__label" for={`contact-${field.key}`}>
+              {c.fields[field.key]}
+            </label>
+            <input
+              class="field__control"
+              id={`contact-${field.key}`}
+              name={field.key}
+              type={field.type}
+              autocomplete={field.autocomplete}
+              maxlength={'maxlength' in field ? field.maxlength : undefined}
+              required
+              data-contact-field={field.key}
+            />
+            <p class="field__error" id={`contact-${field.key}-error`} hidden>
+              <Icon name="circle-alert" size={16} />
+              <span>{c.errors[field.key]}</span>
+            </p>
+          </div>
+        ))
+      }
+
+      <div class="field field--full">
+        <label class="field__label" for="contact-message">{c.fields.message}</label>
+        <textarea
+          class="field__control field__control--textarea"
+          id="contact-message"
+          name="message"
+          rows="5"
+          minlength="10"
+          maxlength="2000"
+          required
+          data-contact-field="message"></textarea>
+        <p class="field__error" id="contact-message-error" hidden>
+          <Icon name="circle-alert" size={16} />
+          <span>{c.errors.message}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-form__trap" aria-hidden="true">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-contact-honeypot />
+    </div>
+
+    <div class="contact-form__alert" role="alert" data-contact-alert></div>
+
+    <div class="contact-form__actions">
+      <Button type="submit" icon="send" data-contact-submit aria-describedby="contact-privacy">{c.submit}</Button>
+      <p class="contact-form__privacy" id="contact-privacy">{c.privacy}</p>
+    </div>
+  </form>
+
+  <div class="contact-form__status" role="status" data-contact-status></div>
+
+  <template data-contact-success>
+    <p class="form-feedback form-feedback--success" tabindex="-1">
+      <Icon name="check" size={16} />
+      <span>{c.success}</span>
+    </p>
+  </template>
+
+  <template data-contact-failure>
+    <p class="form-feedback form-feedback--error">
+      <span>{failureBefore}<a href={`mailto:${person.email}`}>{LINK_TEXT}</a>{failureAfter}</span>
+    </p>
+  </template>
+
+  <span hidden data-contact-sending>{c.sending}</span>
+</Card>
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+
+  initContactForm();
+</script>
+
+<style is:global>
+  .contact-form__title {
+    margin: 0;
+  }
+
+  .contact-form {
+    position: relative;
+    margin-block-start: var(--space-5);
+  }
+
+  .contact-form[hidden] {
+    display: none;
+  }
+
+  .contact-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  /* design-system.md §12 */
+  .field__label {
+    margin-block-end: var(--space-2);
+    color: var(--color-text-heading);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+  }
+
+  .field__control {
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-body);
+    font: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    transition: border-color var(--duration-fast) var(--easing);
+  }
+
+  .field__control--textarea {
+    display: block;
+    block-size: 140px; /* design-system §12: 140 (5 rows); the visitor can make it taller */
+    min-block-size: 140px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+
+  .field__control:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  .field__control:focus-visible,
+  .field__control:focus {
+    border-color: var(--color-focus);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 0;
+  }
+
+  .field__control[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  .field__control:disabled {
+    background-color: var(--color-bg-raised);
+    opacity: 0.6;
+  }
+
+  .field__error {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: var(--space-2) 0 0;
+    color: var(--color-error);
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-line);
+    font-weight: 500;
+  }
+
+  .field__error[hidden] {
+    display: none;
+  }
+
+  .field__error .icon {
+    flex: none;
+  }
+
+  /* Off screen, not display:none (some bots skip hidden fields). */
+  .contact-form__trap {
+    position: absolute;
+    inset-inline-start: -10000px;
+    inset-block-start: 0;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .contact-form__alert:not(:empty) {
+    margin-block-start: var(--space-5);
+  }
+
+  .contact-form__actions {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-start: var(--space-5);
+  }
+
+  .contact-form__privacy {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-line);
+  }
+
+  /* Success / failure feedback (design-system.md §12): radius 8, padding 14 × 16. */
+  .form-feedback {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+
+  .form-feedback--success {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+  }
+
+  .form-feedback--success:focus {
+    outline: none;
+  }
+
+  .form-feedback--success:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .form-feedback--error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+  }
+
+  .form-feedback--error a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .contact-form__status:not(:empty) {
+    margin-block-start: var(--space-5);
+  }
+
+  @media (max-width: 639px) {
+    .contact-form__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form__actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-3);
+    }
+
+    .contact-form__actions .btn {
+      inline-size: 100%;
+    }
+  }
+</style>

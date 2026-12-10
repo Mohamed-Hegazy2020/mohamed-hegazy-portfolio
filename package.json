@@ -1,0 +1,34 @@
+{
+  "name": "mh-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio website of Mohamed Mostafa Hegazy, Senior .NET Developer",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "screens": "playwright test tests/e2e/screens.spec.ts",
+    "check:hex": "node scripts/check-no-hex.mjs",
+    "check:base": "node scripts/check-base-path.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "astro": "7.4.14",
+    "lucide-static": "0.577.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

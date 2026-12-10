@@ -1,0 +1,50 @@
+---
+/**
+ * Card surface (design-system.md §10): surface background, 1 px border, radius 12, no shadow by default.
+ * padding: base 28 · form 32 · stat 20 (mobile 16) · none (project card / modal own their inner spacing).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  as?: 'div' | 'article' | 'section' | 'li' | 'aside';
+  padding?: 'base' | 'form' | 'stat' | 'none';
+  shadow?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'div'>, 'class'>;
+
+const { as: Tag = 'div', padding = 'base', shadow = false, class: className, ...attrs } = Astro.props;
+---
+
+<Tag class:list={['card', `card--pad-${padding}`, shadow && 'card--shadow', className]} {...attrs}>
+  <slot />
+</Tag>
+
+<style is:global>
+  .card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .card--pad-base {
+    padding: var(--space-7);
+  }
+
+  .card--pad-form {
+    padding: var(--space-8);
+  }
+
+  .card--pad-stat {
+    padding: var(--space-5);
+  }
+
+  @media (max-width: 639px) {
+    .card--pad-stat {
+      padding: var(--space-4);
+    }
+  }
+
+  .card--shadow {
+    box-shadow: var(--shadow-sm);
+  }
+</style>

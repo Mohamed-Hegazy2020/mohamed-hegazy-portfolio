@@ -1,0 +1,401 @@
+{
+  "$meta": {
+    "version": "1.1.0",
+    "status": "APPROVED",
+    "source": "docs/cv-content.md (Part A + approved Part C / B5; UI labels added in C17)",
+    "rule": "Do not edit wording here without owner approval. Do not add fields that are not in cv-content.md."
+  },
+  "person": {
+    "fullName": "Mohamed Mostafa Hegazy",
+    "shortName": "Mohamed Hegazy",
+    "title": "Senior .NET Developer",
+    "email": "mohamed.asd.2010@gmail.com",
+    "phoneDisplay": "+20 115 077 2869",
+    "phoneHref": "tel:+201150772869",
+    "location": "Cairo, Egypt",
+    "linkedin": "https://www.linkedin.com/in/mohamed-hegazy-45a456106/",
+    "github": "https://github.com/Mohamed-Hegazy2020",
+    "photo": {
+      "light": "assets/photos/profile-photo.png",
+      "dark": "assets/photos/profile-photo-transparent.png",
+      "alt": "Portrait of Mohamed Mostafa Hegazy"
+    },
+    "cvFile": "assets/cv/Mohamed-Hegazy-CV.pdf"
+  },
+  "ui": {
+    "skipLink": "Skip to main content",
+    "nav": {
+      "ariaLabel": "Main navigation",
+      "links": [
+        {
+          "label": "About",
+          "target": "about"
+        },
+        {
+          "label": "Experience",
+          "target": "experience"
+        },
+        {
+          "label": "Projects",
+          "target": "projects"
+        },
+        {
+          "label": "Skills",
+          "target": "skills"
+        },
+        {
+          "label": "Contact",
+          "target": "contact"
+        }
+      ],
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "theme": {
+      "toDark": "Switch to dark theme",
+      "toLight": "Switch to light theme"
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "email": "Email"
+    },
+    "heroOverline": "Hello, I'm",
+    "heroIntro": "9+ years of .NET development, building enterprise business systems — ERP, HCM, POS and more.",
+    "downloadCv": "Download CV",
+    "contactMe": "Contact me",
+    "about": {
+      "label": "About",
+      "title": "About me",
+      "facts": [
+        {
+          "value": "9+ years",
+          "label": "of .NET development"
+        },
+        {
+          "value": "7 projects",
+          "label": "listed in this portfolio"
+        },
+        {
+          "value": "Cairo, Egypt",
+          "label": "Based in"
+        }
+      ],
+      "strengthsTitle": "Professional strengths"
+    },
+    "experience": {
+      "label": "Experience",
+      "title": "Professional experience",
+      "systemsLabel": "Systems built",
+      "currentBadge": "Current"
+    },
+    "projects": {
+      "label": "Projects",
+      "title": "Selected projects",
+      "subtitle": "Systems I developed and maintained at Tidal Information Systems.",
+      "filterAll": "All",
+      "viewDetails": "View details",
+      "placeholder": "Screenshot coming soon",
+      "modal": {
+        "overview": "Overview",
+        "capabilities": "Key capabilities",
+        "purpose": "Business purpose",
+        "close": "Close",
+        "previous": "Previous",
+        "next": "Next"
+      }
+    },
+    "skills": {
+      "label": "Skills",
+      "title": "Technical skills",
+      "subtitle": "Grouped by area. Listed as used, without self-rated levels."
+    },
+    "education": {
+      "label": "Background",
+      "title": "Education & languages",
+      "languagesTitle": "Languages"
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Get in touch",
+      "subtitle": "Feel free to reach out by email, phone or LinkedIn.",
+      "listLabels": {
+        "email": "Email",
+        "phone": "Phone",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "location": "Location"
+      },
+      "formTitle": "Send a message",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "message": "Message"
+      },
+      "submit": "Send message",
+      "sending": "Sending…",
+      "privacy": "Your details are only used to reply to you.",
+      "success": "Thank you — your message has been sent.",
+      "failure": "Something went wrong. Please try again or email me directly.",
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter a valid email.",
+        "message": "Please write a message (at least 10 characters)."
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 Mohamed Mostafa Hegazy",
+      "backToTop": "Back to top"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "The page you are looking for does not exist.",
+      "home": "Back to home"
+    },
+    "meta": {
+      "title": "Mohamed Hegazy — Senior .NET Developer",
+      "description": "Mohamed Mostafa Hegazy — Senior .NET Developer. 9+ years of .NET development, building enterprise business systems — ERP, HCM, POS and more.",
+      "ogImage": "assets/social/og-image.png",
+      "lang": "en"
+    }
+  },
+  "profile": "Senior .NET Developer with a Bachelor's degree in Information Systems and extensive experience in software design, development, and deployment. Skilled in backend development with deep expertise in .NET technologies and database management, and experienced with front-end technologies such as JavaScript, jQuery, Bootstrap, and Kendo UI. Adept at delivering high-quality, scalable solutions and eager to contribute technical expertise in a challenging role within a dynamic, growth-oriented organization.",
+  "strengths": [
+    "Back-end development with .NET",
+    "Database management (SQL Server, MongoDB)",
+    "Enterprise business systems (ERP, HCM, POS)",
+    "Desktop & web (WinForms, DevExpress, ASP.NET MVC)",
+    "Clean Architecture"
+  ],
+  "experience": [
+    {
+      "title": "Senior .NET Developer",
+      "company": "Tidal Information Systems",
+      "period": "2020 – Present",
+      "location": "New Cairo, Egypt",
+      "current": true,
+      "summary": "Developing, maintaining and participating in multiple software systems and supporting clients.",
+      "projects": [
+        "tidal-hcm",
+        "queuing-system",
+        "smart-database-backup-system",
+        "aqarat-system"
+      ]
+    },
+    {
+      "title": "Junior .NET Developer",
+      "company": "Tidal Information Systems",
+      "period": "2017 – 2020",
+      "location": "Cairo, Nasr City",
+      "current": false,
+      "summary": "Developing, maintaining and participating in multiple software systems, including:",
+      "projects": [
+        "tidal-erp",
+        "cooling-inventory-system",
+        "smart-pos-system"
+      ]
+    },
+    {
+      "title": "System Administrator",
+      "company": "Assiut University Hospital",
+      "period": "2012 – 2014",
+      "location": "Assiut, Egypt",
+      "current": false,
+      "summary": "Installing, configuring, and maintaining enterprise software solutions and databases to ensure seamless support for clinical, administrative, and financial operations, enhancing system reliability and overall efficiency.",
+      "projects": []
+    }
+  ],
+  "projectCategories": [
+    "Enterprise Systems",
+    "Retail & Operations",
+    "Industry Solutions",
+    "Data & Infrastructure"
+  ],
+  "projects": [
+    {
+      "id": "tidal-erp",
+      "name": "TIDAL ERP",
+      "category": "Enterprise Systems",
+      "description": "Comprehensive ERP system that streamlines core business functions and provides real-time data visibility to support decision-making.",
+      "capabilities": [
+        "Core business functions",
+        "Real-time data visibility"
+      ],
+      "businessPurpose": "Support decision-making.",
+      "role": "Junior .NET Developer",
+      "period": "2017 – 2020",
+      "company": "Tidal Information Systems",
+      "image": null
+    },
+    {
+      "id": "tidal-hcm",
+      "name": "TIDAL HCM",
+      "category": "Enterprise Systems",
+      "description": "Comprehensive Human Capital Management system covering employee lifecycle management, attendance tracking, and payroll processing. Designed to automate HR operations.",
+      "capabilities": [
+        "Employee lifecycle management",
+        "Attendance tracking",
+        "Payroll processing"
+      ],
+      "businessPurpose": "Automate HR operations.",
+      "role": "Senior .NET Developer",
+      "period": "2020 – Present",
+      "company": "Tidal Information Systems",
+      "image": null
+    },
+    {
+      "id": "smart-pos-system",
+      "name": "Smart POS System",
+      "category": "Retail & Operations",
+      "description": "Robust Point of Sale solution designed for pharmacies and supermarkets, enabling seamless sales transactions, inventory tracking, customer management, and financial reporting. Enhanced with a user-friendly interface and optimized for fast performance.",
+      "capabilities": [
+        "Sales transactions",
+        "Inventory tracking",
+        "Customer management",
+        "Financial reporting",
+        "User-friendly interface"
+      ],
+      "businessPurpose": "Point of sale for pharmacies and supermarkets.",
+      "role": "Junior .NET Developer",
+      "period": "2017 – 2020",
+      "company": "Tidal Information Systems",
+      "image": null
+    },
+    {
+      "id": "queuing-system",
+      "name": "Queuing System",
+      "category": "Retail & Operations",
+      "description": "Queue management software for efficient customer service.",
+      "capabilities": [
+        "Queue management"
+      ],
+      "businessPurpose": "Efficient customer service.",
+      "role": "Senior .NET Developer",
+      "period": "2020 – Present",
+      "company": "Tidal Information Systems",
+      "image": null
+    },
+    {
+      "id": "smart-database-backup-system",
+      "name": "Smart Database Backup System",
+      "category": "Data & Infrastructure",
+      "description": "A backup management solution designed to automate and simplify the backup process for SQL Server, MongoDB, and Oracle databases.",
+      "capabilities": [
+        "Automated backups",
+        "Supports SQL Server, MongoDB and Oracle"
+      ],
+      "businessPurpose": "Automate and simplify database backups.",
+      "role": "Senior .NET Developer",
+      "period": "2020 – Present",
+      "company": "Tidal Information Systems",
+      "image": null
+    },
+    {
+      "id": "aqarat-system",
+      "name": "AQarat System",
+      "category": "Industry Solutions",
+      "description": "A comprehensive application for real estate management, designed to streamline property listings, sales, rentals, and client management.",
+      "capabilities": [
+        "Property listings",
+        "Sales",
+        "Rentals",
+        "Client management"
+      ],
+      "businessPurpose": "Streamline real estate management.",
+      "role": "Senior .NET Developer",
+      "period": "2020 – Present",
+      "company": "Tidal Information Systems",
+      "image": null
+    },
+    {
+      "id": "cooling-inventory-system",
+      "name": "Cooling Inventory System",
+      "category": "Retail & Operations",
+      "description": "Inventory management system for storage refrigerators.",
+      "capabilities": [
+        "Inventory management"
+      ],
+      "businessPurpose": "Manage inventory of storage refrigerators.",
+      "role": "Junior .NET Developer",
+      "period": "2017 – 2020",
+      "company": "Tidal Information Systems",
+      "image": null
+    }
+  ],
+  "featuredProjects": [
+    "tidal-erp",
+    "tidal-hcm",
+    "smart-pos-system"
+  ],
+  "skills": [
+    {
+      "group": "Back-End Development",
+      "items": [
+        "C#",
+        "OOP",
+        ".NET Framework",
+        ".NET Core",
+        "ASP.NET MVC",
+        "ASP.NET Core MVC",
+        "ASP.NET Web API",
+        "WinForms"
+      ]
+    },
+    {
+      "group": "Front-End Development",
+      "items": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "Kendo UI"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "SQL Server",
+        "MongoDB",
+        "Access"
+      ]
+    },
+    {
+      "group": "Frameworks & Libraries",
+      "items": [
+        "Entity Framework / EF Core",
+        "LINQ",
+        "ADO.NET",
+        "DevExpress",
+        "DevExpress Report Viewer",
+        "NopCommerce Framework"
+      ]
+    },
+    {
+      "group": "Tools & Practices",
+      "items": [
+        "Clean Architecture",
+        "GitHub",
+        "TFS"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor's Degree in Information Systems",
+    "faculty": "Faculty of Computer and Information",
+    "university": "Assiut University",
+    "period": "09/2005 – 09/2009",
+    "location": "Assiut, Egypt",
+    "description": "Gained solid foundations in software engineering, databases, algorithms, and system design with practical experience in software development."
+  },
+  "languages": [
+    {
+      "name": "Arabic",
+      "level": "Native/Bilingual"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate"
+    }
+  ]
+}

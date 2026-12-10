@@ -1,0 +1,199 @@
+---
+/**
+ * Button (design-system.md §8). Renders <a> when href is set (navigation / download), otherwise <button>.
+ * Variants: primary (one per area), secondary, text (link-style action).
+ * Loading state: set data-loading on the element (the contact form script does this);
+ * the spinner shows and the button is disabled. Width stays the same.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = {
+  variant?: 'primary' | 'secondary' | 'text';
+  size?: 'lg' | 'md';
+  href?: string;
+  download?: boolean;
+  type?: 'button' | 'submit';
+  icon?: IconName;
+  iconEnd?: IconName;
+  fullWidth?: boolean;
+  disabled?: boolean;
+  loading?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'href' | 'download' | 'class' | 'disabled'>;
+
+const {
+  variant = 'primary',
+  size = 'lg',
+  href,
+  download = false,
+  type = 'button',
+  icon,
+  iconEnd,
+  fullWidth = false,
+  disabled = false,
+  loading = false,
+  class: className,
+  ...attrs
+} = Astro.props;
+
+const classes = [
+  'btn',
+  `btn--${variant}`,
+  variant !== 'text' && `btn--${size}`,
+  fullWidth && 'btn--full',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const iconSize = variant === 'text' ? 16 : 18;
+---
+
+{
+  href ? (
+    <a class={classes} href={href} download={download || undefined} {...attrs}>
+      {icon && <Icon name={icon} size={iconSize} />}
+      <span class="btn__label"><slot /></span>
+      {iconEnd && <Icon name={iconEnd} size={iconSize} />}
+    </a>
+  ) : (
+    <button
+      class={classes}
+      type={type}
+      disabled={disabled || loading || undefined}
+      data-loading={loading || undefined}
+      {...attrs}
+    >
+      <span class="btn__spinner" aria-hidden="true">
+        <Icon name="loader-circle" size={16} />
+      </span>
+      {icon && <Icon name={icon} size={iconSize} class="btn__icon" />}
+      <span class="btn__label"><slot /></span>
+      {iconEnd && <Icon name={iconEnd} size={iconSize} />}
+    </button>
+  )
+}
+
+<style is:global>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: var(--text-button-size);
+    line-height: var(--text-button-line);
+    font-weight: var(--text-button-weight);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--easing),
+      border-color var(--duration-fast) var(--easing),
+      color var(--duration-fast) var(--easing);
+  }
+
+  .btn:hover {
+    text-decoration: none;
+  }
+
+  .btn--lg {
+    min-block-size: 48px;
+    padding-inline: 22px;
+  }
+
+  .btn--md {
+    min-block-size: 40px;
+    padding-inline: 22px; /* design-system §8: 22 (16 allowed); preview 10 uses 22 */
+  }
+
+  .btn--full {
+    inline-size: 100%;
+  }
+
+  /* Primary */
+  .btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-on-primary);
+  }
+
+  .btn--primary:active {
+    background-color: var(--color-primary-pressed);
+  }
+
+  /* Secondary */
+  .btn--secondary {
+    background-color: transparent;
+    border-color: var(--color-border-strong);
+    color: var(--color-text-heading);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-bg-raised);
+    border-color: var(--color-border-hover);
+    color: var(--color-text-heading);
+  }
+
+  .btn--secondary:active {
+    background-color: var(--color-bg-raised);
+    border-color: var(--color-text-heading);
+  }
+
+  /* Text link button */
+  .btn--text {
+    padding: 0;
+    border: 0;
+    color: var(--color-link);
+  }
+
+  .btn--text:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Disabled + loading */
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn[data-loading] {
+    opacity: 1;
+    cursor: progress;
+  }
+
+  .btn__spinner {
+    display: none;
+  }
+
+  .btn[data-loading] .btn__spinner {
+    display: inline-flex;
+  }
+
+  .btn[data-loading] .btn__icon {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn[data-loading] .btn__spinner .icon {
+      animation: btn-spin 0.8s linear infinite;
+    }
+  }
+
+  @keyframes btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

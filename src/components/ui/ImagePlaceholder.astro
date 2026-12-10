@@ -1,0 +1,45 @@
+---
+/**
+ * Screenshot placeholder (design-system.md §20, CLAUDE.md §2.5): raised background, 1 px border,
+ * centred image icon + "Screenshot coming soon". Never replaced by fake or generated images.
+ * Use `height` for cards (200 featured / 150 others) or `aspect="16/9"` for the modal.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  height?: number;
+  aspect?: '16/9';
+  rounded?: boolean;
+  iconSize?: 24 | 32;
+  class?: string;
+}
+
+const { label, height, aspect, rounded = false, iconSize = 24, class: className } = Astro.props;
+const style = height ? `block-size: ${height}px` : `aspect-ratio: ${aspect ?? '16/9'}`;
+---
+
+<div class:list={['placeholder', rounded && 'placeholder--rounded', className]} style={style}>
+  <Icon name="image" size={iconSize} />
+  <span class="t-caption">{label}</span>
+</div>
+
+<style is:global>
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+    background-color: var(--color-bg-raised);
+    border-block-end: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .placeholder--rounded {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+</style>

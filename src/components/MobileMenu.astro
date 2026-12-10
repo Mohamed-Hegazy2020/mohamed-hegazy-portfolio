@@ -1,0 +1,127 @@
+---
+/**
+ * Mobile menu panel (< 1024 px), opened by the menu button in the Navbar (design-system.md §9, preview 21).
+ * Drops from under the 64 px bar: 5 links in 56 px rows with a chevron, then Download CV (full width, lg)
+ * and the LinkedIn / GitHub / Email icon buttons. Hidden (not focusable) while closed.
+ * Open/close, focus trap and scroll lock: src/scripts/nav.ts.
+ */
+import { assetUrl, content } from '../lib/content';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+import IconButton from './ui/IconButton.astro';
+
+const { nav, downloadCv, social } = content.ui;
+const { person } = content;
+---
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+  <nav aria-label={nav.ariaLabel}>
+    <ul class="mobile-menu__list">
+      {
+        nav.links.map((link) => (
+          <li>
+            <a class="mobile-menu__link" href={`#${link.target}`} data-spy-link={link.target}>
+              <span>{link.label}</span>
+              <Icon name="chevron-right" size={20} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <Button class="mobile-menu__cv" size="lg" icon="download" href={assetUrl(person.cvFile)} download fullWidth>
+    {downloadCv}
+  </Button>
+
+  <div class="mobile-menu__social">
+    <IconButton label={social.linkedin} icon="linkedin" href={person.linkedin} external />
+    <IconButton label={social.github} icon="github" href={person.github} external />
+    <IconButton label={social.email} icon="mail" href={`mailto:${person.email}`} />
+  </div>
+</div>
+
+<style is:global>
+  .mobile-menu {
+    position: fixed;
+    inset-block-start: var(--navbar-height);
+    inset-inline: 0;
+    max-block-size: calc(100dvh - var(--navbar-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-2) var(--space-5) var(--space-7);
+    background: var(--color-bg-surface);
+    border-end-start-radius: var(--radius-lg);
+    border-end-end-radius: var(--radius-lg);
+    box-shadow: var(--shadow-menu);
+    /* Keep the shadow below and beside the panel only, so the bar and panel read as one sheet (preview 21). */
+    clip-path: inset(0 -64px -64px -64px);
+    /* Closed: invisible and not focusable. Opening fades in and slides down 8 px (§17). */
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    transition:
+      opacity var(--duration-base) var(--easing),
+      transform var(--duration-base) var(--easing),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .navbar[data-menu-open] .mobile-menu {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .mobile-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-menu__list li {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 56px;
+    padding-inline: var(--space-1);
+    font-size: var(--text-body-l-size);
+    line-height: var(--text-body-line);
+    font-weight: 500;
+    color: var(--color-text-heading);
+    text-decoration: none;
+  }
+
+  .mobile-menu__link:hover {
+    color: var(--color-text-heading);
+  }
+
+  .mobile-menu__link .icon {
+    color: var(--color-text-secondary);
+  }
+
+  .mobile-menu__link[aria-current='true'] {
+    font-weight: 600;
+  }
+
+  .mobile-menu__cv {
+    margin-block-start: var(--space-6);
+  }
+
+  .mobile-menu__social {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

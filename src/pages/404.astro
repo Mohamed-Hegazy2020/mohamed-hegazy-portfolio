@@ -1,0 +1,61 @@
+---
+/**
+ * 404 page (website-structure.md §1 "/404"; plan Phase 10). Astro writes dist/404.html, which GitHub Pages
+ * serves for unknown addresses. Simple page: logo, message, link home — no navbar or footer.
+ * Logo: owner decision — A (navy tile) on light, B (cyan tile) in dark mode, 64 px (brand-identity.md §3.2).
+ * Text: ui.notFound (G3-approved). Not indexed by search engines.
+ */
+import Button from '../components/ui/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { assetUrl, content } from '../lib/content';
+
+const { ui, person } = content;
+const nf = ui.notFound;
+const home = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`${nf.title} — ${person.shortName}`} noindex>
+  <main id="main" class="not-found">
+    <div class="container not-found__inner">
+      <span class="not-found__logo">
+        <img class="only-light" src={assetUrl('assets/logo/mh-mark-navy-tile.svg')} width="64" height="64" alt={person.fullName} />
+        <img class="only-dark" src={assetUrl('assets/logo/mh-mark-cyan-tile.svg')} width="64" height="64" alt={person.fullName} />
+      </span>
+      <h1 class="t-h1 not-found__title">{nf.title}</h1>
+      <p class="t-body-l not-found__text">{nf.text}</p>
+      <Button href={home} variant="primary">{nf.home}</Button>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    place-items: center;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: var(--space-12);
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .not-found__logo {
+    display: inline-flex;
+    margin-block-end: var(--space-8);
+  }
+
+  .not-found__title {
+    margin: 0;
+    color: var(--color-text-heading);
+  }
+
+  .not-found__text {
+    margin: var(--space-3) 0 var(--space-8);
+    color: var(--color-text-secondary);
+  }
+</style>

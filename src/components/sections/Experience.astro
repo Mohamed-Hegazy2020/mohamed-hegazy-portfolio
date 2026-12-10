@@ -1,0 +1,223 @@
+---
+/**
+ * Experience — #experience (website-structure.md §3.3; design-system.md §6, §10, §11, §16; preview 12).
+ * 3 role cards, newest first (JSON order). Each item: a 32 px marker column (12 px dot — filled accent for the
+ * current role, hollow otherwise — and a 2 px line down to the end of the card), then the card:
+ * dates + location (220 px) | title (+ "Current" badge), company, summary, "Systems built" link chips.
+ * Each chip links to #project-{id}; Phase 7 opens the project modal from it.
+ * No chips row when a role has no projects (System Administrator).
+ * Below 1024 the dates stack above the title.
+ */
+import { content, getProject } from '../../lib/content';
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import Chip from '../ui/Chip.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const { ui, experience } = content;
+
+const roles = experience.map((role, i) => ({
+  ...role,
+  titleId: `role-${i + 1}-title`,
+  systemsId: `role-${i + 1}-systems`,
+  systems: role.projects.map((id) => {
+    const project = getProject(id);
+    if (!project) throw new Error(`Experience "${role.title}": unknown project id "${id}"`);
+    return { id, name: project.name };
+  }),
+}));
+---
+
+<section id="experience" class="section experience" aria-labelledby="experience-title">
+  <div class="container">
+    <SectionHeader overline={ui.experience.label} title={ui.experience.title} id="experience-title" />
+
+    <ol class="experience__list">
+      {
+        roles.map((role) => (
+          <li class="experience__item">
+            <div class:list={['experience__marker', { 'experience__marker--current': role.current }]} aria-hidden="true">
+              <span class="experience__dot" />
+            </div>
+
+            <Card as="article" class="experience__card" aria-labelledby={role.titleId}>
+              <div class="experience__meta">
+                <p class="experience__period">{role.period}</p>
+                <p class="experience__location t-small">
+                  <Icon name="map-pin" size={16} />
+                  <span>{role.location}</span>
+                </p>
+              </div>
+
+              <div class="experience__body">
+                <div class="experience__heading">
+                  <h3 class="t-h4" id={role.titleId}>
+                    {role.title}
+                  </h3>
+                  {role.current && <Badge dot>{ui.experience.currentBadge}</Badge>}
+                </div>
+                <p class="experience__company">{role.company}</p>
+                <p class="experience__summary">{role.summary}</p>
+
+                {role.systems.length > 0 && (
+                  <>
+                    <p class="experience__systems-label t-overline" id={role.systemsId}>
+                      {ui.experience.systemsLabel}
+                    </p>
+                    <ul class="experience__systems" aria-labelledby={role.systemsId}>
+                      {role.systems.map((system) => (
+                        <li>
+                          <Chip kind="system" href={`#project-${system.id}`}>
+                            {system.name}
+                          </Chip>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </Card>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience__list {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .experience__item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  /* Marker column: dot level with the first line of the card, then a 2 px line to the end of the card. */
+  .experience__marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-start: 30px;
+  }
+
+  .experience__marker::after {
+    content: '';
+    flex: 1;
+    inline-size: 2px;
+    background-color: var(--color-border);
+  }
+
+  .experience__item:last-child .experience__marker::after {
+    content: none;
+  }
+
+  .experience__dot {
+    flex: none;
+    inline-size: 12px;
+    block-size: 12px;
+    border: 2px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-page);
+  }
+
+  .experience__marker--current .experience__dot {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+  }
+
+  :global(.experience__card) {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .experience__period {
+    margin: 0;
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+
+  .experience__location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-secondary);
+  }
+
+  .experience__location :global(.icon) {
+    flex: none;
+  }
+
+  .experience__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .experience__heading h3 {
+    margin: 0;
+  }
+
+  .experience__company {
+    margin: var(--space-2) 0 0;
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--color-link);
+  }
+
+  .experience__summary {
+    margin: 10px 0 0;
+  }
+
+  .experience__systems-label {
+    margin: 14px 0 0;
+    color: var(--color-text-secondary);
+  }
+
+  .experience__systems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .experience__systems li {
+    display: flex;
+    max-inline-size: 100%;
+  }
+
+  /* Tablet and phone: the dates stack above the title (design-system.md §16). */
+  @media (max-width: 1023px) {
+    :global(.experience__card) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    /* Wrapped chip rows sit 12 apart, so the 44 px tap areas of the chips do not overlap (Phase 11, option A). */
+    .experience__systems {
+      row-gap: var(--space-3);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .experience__item {
+      gap: var(--space-3);
+    }
+  }
+</style>

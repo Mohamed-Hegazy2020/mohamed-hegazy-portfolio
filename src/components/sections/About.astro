@@ -1,0 +1,177 @@
+---
+/**
+ * About — #about (website-structure.md §3.2; design-system.md §6, §10; previews 11, 20).
+ * Desktop: profile + quick facts 1.4fr | strengths card 1fr, gap 48. Facts: 3 stat cards, gap 16.
+ * The location fact shows its label above the value ("Based in" / "Cairo, Egypt"), as in preview 11.
+ * Below 1024 the columns stack. Phones (< 640): 2 fact cards; the location card is hidden (G2 — the Hero
+ * already shows the location there).
+ */
+import { content } from '../../lib/content';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+
+const { ui, profile, strengths, person } = content;
+const facts = ui.about.facts.map((fact) => ({ ...fact, isLocation: fact.value === person.location }));
+---
+
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHeader overline={ui.about.label} title={ui.about.title} id="about-title" />
+
+    <div class="about__grid">
+      <div class="about__main">
+        <p class="t-body-l about__profile">{profile}</p>
+
+        <ul class="about__facts">
+          {
+            facts.map((fact) => (
+              <li class:list={['about__fact', { 'about__fact--location': fact.isLocation }]}>
+                {fact.isLocation ? (
+                  <>
+                    <span class="about__fact-label t-caption">{fact.label}</span>
+                    <span class="about__fact-value">{fact.value}</span>
+                  </>
+                ) : (
+                  <>
+                    <span class="about__fact-value">{fact.value}</span>
+                    <span class="about__fact-label t-caption">{fact.label}</span>
+                  </>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <Card class="about__strengths" aria-labelledby="strengths-title">
+        <h3 class="t-h4 about__strengths-title" id="strengths-title">{ui.about.strengthsTitle}</h3>
+        <ul class="about__strengths-list">
+          {
+            strengths.map((item) => (
+              <li>
+                <span class="about__check" aria-hidden="true">
+                  <Icon name="check" size={14} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </Card>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .about__profile {
+    max-inline-size: var(--reading-max);
+    color: var(--color-text-body);
+    text-wrap: wrap; /* normal line breaks as in previews 11 and 20 ("pretty" split "growth-oriented") */
+  }
+
+  .about__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Stat card (design-system §10): padding 20 (mobile 16), radius 12, 1 px border. */
+  .about__fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-5);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .about__fact-value {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 700;
+    color: var(--color-text-heading);
+  }
+
+  .about__fact-label {
+    color: var(--color-text-secondary);
+  }
+
+  .about__strengths-title {
+    color: var(--color-text-heading);
+  }
+
+  .about__strengths-list {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about__strengths-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    font-size: var(--text-body-size);
+    line-height: 24px;
+    color: var(--color-text-body);
+  }
+
+  .about__strengths-list li + li {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  /* Icon tile 24 (design-system §11): radius 6, badge colours. */
+  .about__check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 6px;
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+  }
+
+  @media (max-width: 1023px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .about__facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-block-start: var(--space-6);
+    }
+
+    .about__fact {
+      padding: var(--space-4);
+    }
+
+    /* G2: the location card is hidden on phones. */
+    .about__fact--location {
+      display: none;
+    }
+  }
+
+  /* Very narrow phones (< 360): the 2 cards are too narrow for "7 projects" on one line, so they stack. */
+  @media (max-width: 359px) {
+    .about__facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

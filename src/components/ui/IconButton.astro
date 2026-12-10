@@ -1,0 +1,69 @@
+---
+/**
+ * Icon-only button or link (design-system.md §8): 44 × 44 (40 × 40 allowed for the desktop theme toggle),
+ * 1 px border, surface background. `label` becomes the accessible name (aria-label).
+ * Put extra content (e.g. a second icon for the theme toggle) in the default slot instead of `icon`.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = {
+  label: string;
+  icon?: IconName;
+  size?: 40 | 44;
+  href?: string;
+  external?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'href' | 'class'>;
+
+const { label, icon, size = 44, href, external = false, class: className, ...attrs } = Astro.props;
+const classes = ['icon-btn', size === 40 && 'icon-btn--40', className].filter(Boolean).join(' ');
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+{
+  href ? (
+    <a class={classes} href={href} aria-label={label} {...externalAttrs} {...attrs}>
+      {icon && <Icon name={icon} size={20} />}
+      <slot />
+    </a>
+  ) : (
+    <button class={classes} type="button" aria-label={label} {...attrs}>
+      {icon && <Icon name={icon} size={20} />}
+      <slot />
+    </button>
+  )
+}
+
+<style is:global>
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-heading);
+    transition:
+      background-color var(--duration-fast) var(--easing),
+      border-color var(--duration-fast) var(--easing);
+  }
+
+  .icon-btn:hover {
+    background-color: var(--color-bg-raised);
+    color: var(--color-text-heading);
+    text-decoration: none;
+  }
+
+  /* 40 × 40 only on desktop; touch sizes stay 44 (design-system §8). */
+  @media (min-width: 1024px) {
+    .icon-btn--40 {
+      inline-size: 40px;
+      block-size: 40px;
+    }
+  }
+</style>

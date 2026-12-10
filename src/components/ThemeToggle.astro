@@ -1,0 +1,34 @@
+---
+/**
+ * Theme toggle (design-system.md §18). The icon shows the theme you switch TO:
+ * moon in light mode, sun in dark mode. The aria-label is updated by src/scripts/theme-toggle.ts
+ * from the data-label-* texts (content.ui.theme, C17). Hidden without JavaScript (it can't work then).
+ */
+import { content } from '../lib/content';
+import Icon from './ui/Icon.astro';
+import IconButton from './ui/IconButton.astro';
+
+interface Props {
+  /** 40 on the desktop navbar, 44 elsewhere (touch size). */
+  size?: 40 | 44;
+}
+
+const { size = 44 } = Astro.props;
+const { toDark, toLight } = content.ui.theme;
+---
+
+<IconButton
+  label={toDark}
+  size={size}
+  class="theme-toggle requires-js"
+  data-theme-toggle
+  data-label-to-dark={toDark}
+  data-label-to-light={toLight}
+>
+  <span class="only-light"><Icon name="moon" size={20} /></span>
+  <span class="only-dark"><Icon name="sun" size={20} /></span>
+</IconButton>
+
+<script>
+  import '../scripts/theme-toggle';
+</script>

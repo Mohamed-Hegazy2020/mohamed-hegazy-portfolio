@@ -1,0 +1,144 @@
+---
+/**
+ * Project card (design-system.md §10, §20; website-structure.md §3.4; preview 13).
+ * Placeholder (200 px featured / 150 px others) · category badge · name (<h3>) · description clamped to 3 lines ·
+ * "role · period" pinned to the bottom · "View details →".
+ * One link covers the whole card: its text is the visible "View details" plus the project name for screen readers.
+ * The link points to #project-{id}; src/scripts/modal.ts opens the project modal from it. No technology tags (C14).
+ */
+import type { Project } from '../lib/content';
+import { content } from '../lib/content';
+import { projectHash } from '../lib/project-hash';
+import Badge from './ui/Badge.astro';
+import Icon from './ui/Icon.astro';
+import ImagePlaceholder from './ui/ImagePlaceholder.astro';
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const { ui } = content;
+---
+
+<article
+  class:list={['project-card', featured ? 'project-card--featured' : 'project-card--other']}
+  data-project-id={project.id}
+  data-category={project.category}
+>
+  <ImagePlaceholder label={ui.projects.placeholder} height={featured ? 200 : 150} />
+  <div class="project-card__body">
+    <Badge class="project-card__badge">{project.category}</Badge>
+    <h3 class="project-card__title">{project.name}</h3>
+    <p class="project-card__description">{project.description}</p>
+    <p class="project-card__meta">{project.role} · {project.period}</p>
+    <a class="project-card__link" href={projectHash(project.id)}>
+      <span class="project-card__link-text">{ui.projects.viewDetails}</span><span class="visually-hidden"> {project.name}</span>
+      <Icon name="arrow-right" size={16} />
+    </a>
+  </div>
+</article>
+
+<style is:global>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--duration-fast) var(--easing);
+  }
+
+  .project-card:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .project-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6);
+  }
+
+  .project-card__title {
+    margin: var(--space-3) 0 0;
+    color: var(--color-text-heading);
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+    font-weight: var(--text-h3-weight);
+    letter-spacing: var(--text-h3-tracking);
+  }
+
+  /* Smaller cards: 20 / 26 title (preview 13). */
+  .project-card--other .project-card__title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .project-card__description {
+    display: -webkit-box;
+    margin: 10px 0 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .project-card--other .project-card__description {
+    margin-block-start: var(--space-3);
+  }
+
+  .project-card__meta {
+    margin: auto 0 0;
+    padding-block-start: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .project-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-3);
+    color: var(--color-link);
+    font-size: var(--text-button-size);
+    line-height: var(--text-button-line);
+    font-weight: var(--text-button-weight);
+    text-decoration: none;
+  }
+
+  /* The link covers the whole card; the focus ring is drawn around the card. */
+  .project-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .project-card__link:focus-visible {
+    outline: none;
+  }
+
+  .project-card__link:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  .project-card:hover .project-card__link-text,
+  .project-card__link:focus-visible .project-card__link-text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .project-card:hover .project-card__link {
+    color: var(--color-link);
+  }
+</style>

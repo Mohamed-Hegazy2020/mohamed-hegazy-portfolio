@@ -1,0 +1,112 @@
+---
+/**
+ * Skills — #skills (website-structure.md §3.5; design-system.md §6, §10, §11, §16; preview 14).
+ * 5 group cards in JSON order: title (<h3>) + item count, then plain pills (not interactive).
+ * No levels, bars, stars or percentages (CLAUDE.md §2.3). Oracle is not a skill (C7) — it is not in the JSON.
+ * Desktop: 3 columns, Back-End spans 2 rows. Tablet (640–1023): 2 columns, Back-End spans 1. Phones: 1 column.
+ * The count is decorative for screen readers (aria-hidden): the list itself already announces its number of items.
+ */
+import { content } from '../../lib/content';
+import Card from '../ui/Card.astro';
+import Pill from '../ui/Pill.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const { ui, skills } = content;
+const groups = skills.map((group, i) => ({ ...group, titleId: `skills-group-${i + 1}` }));
+---
+
+<section id="skills" class="section skills" aria-labelledby="skills-title">
+  <div class="container">
+    <SectionHeader overline={ui.skills.label} title={ui.skills.title} subtitle={ui.skills.subtitle} id="skills-title" />
+
+    <div class="skills__grid">
+      {
+        groups.map((group, i) => (
+          <Card as="article" class:list={['skills__group', { 'skills__group--tall': i === 0 }]} aria-labelledby={group.titleId}>
+            <header class="skills__head">
+              <h3 class="t-h4 skills__title" id={group.titleId}>
+                {group.group}
+              </h3>
+              <span class="skills__count" aria-hidden="true">
+                {group.items.length}
+              </span>
+            </header>
+            <ul class="skills__list" aria-labelledby={group.titleId}>
+              {group.items.map((item) => (
+                <li>
+                  <Pill>{item}</Pill>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .skills__grid > .skills__group {
+    align-self: stretch;
+  }
+
+  /* Back-End Development: first column, both rows (design-system.md §6). */
+  .skills__group--tall {
+    grid-row: span 2;
+  }
+
+  .skills__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .skills__title {
+    margin: 0;
+  }
+
+  .skills__count {
+    flex: none;
+    color: var(--color-text-secondary);
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-line);
+  }
+
+  .skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills__list li {
+    display: flex;
+    max-inline-size: 100%;
+  }
+
+  @media (max-width: 1023px) {
+    .skills__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skills__group--tall {
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .skills__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

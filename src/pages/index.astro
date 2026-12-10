@@ -1,0 +1,32 @@
+---
+/**
+ * Home page: every section of website-structure.md §3, in the approved order (S3), then the footer.
+ * The project modal sits outside <main> (it makes the page behind it inert while open).
+ */
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import ProjectModal from '../components/ProjectModal.astro';
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
+import Education from '../components/sections/Education.astro';
+import Experience from '../components/sections/Experience.astro';
+import Hero from '../components/sections/Hero.astro';
+import Projects from '../components/sections/Projects.astro';
+import Skills from '../components/sections/Skills.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main id="main">
+    <Hero />
+    <About />
+    <Experience />
+    <Projects />
+    <Skills />
+    <Education />
+    <Contact />
+  </main>
+  <Footer />
+  <ProjectModal />
+</BaseLayout>

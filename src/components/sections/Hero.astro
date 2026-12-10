@@ -1,0 +1,261 @@
+---
+/**
+ * Hero — #home (website-structure.md §3.1; design-system.md §6, §16; previews 10, 17, 20).
+ * Desktop: text 1.2fr | photo 1fr, gap 72. Photo frame 440 × 480, radius 20, with an offset outline
+ * and the floating "9+ years / of .NET development" card. Tablet: 60 / 40, no floating card. Mobile: photo
+ * 176 × 176 on top, no outline or floating card, buttons full width.
+ * Photos (P7): light photo in light theme; transparent photo on the surface colour in dark theme.
+ * Both are lazy, so the hidden one (display: none) is never downloaded.
+ */
+import { Image } from 'astro:assets';
+import { assetUrl, content } from '../../lib/content';
+import { photoFor } from '../../lib/photos';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import IconButton from '../ui/IconButton.astro';
+
+const { person, ui } = content;
+const years = ui.about.facts[0];
+const widths = [176, 352, 440, 660, 880];
+const sizes = '(max-width: 639px) 176px, (max-width: 1023px) 40vw, 440px';
+---
+
+<section id="home" class="hero section" aria-labelledby="hero-name">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="section-header__overline t-overline">
+        <span class="section-header__line" aria-hidden="true"></span>
+        {ui.heroOverline}
+      </p>
+      <h1 class="t-display hero__name" id="hero-name">{person.fullName}</h1>
+      <p class="t-h3 hero__title">{person.title}</p>
+      <p class="t-body-l hero__intro">{ui.heroIntro}</p>
+
+      <div class="hero__actions">
+        <Button size="lg" icon="download" href={assetUrl(person.cvFile)} download>{ui.downloadCv}</Button>
+        <Button variant="secondary" size="lg" href="#contact">{ui.contactMe}</Button>
+      </div>
+
+      <div class="hero__meta">
+        <IconButton label={ui.social.linkedin} icon="linkedin" href={person.linkedin} external />
+        <IconButton label={ui.social.github} icon="github" href={person.github} external />
+        <p class="hero__location t-small">
+          <Icon name="map-pin" size={16} />
+          <span>{person.location}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__photo">
+      <div class="hero__frame">
+        <Image
+          class="only-light"
+          src={photoFor(person.photo.light)}
+          alt={person.photo.alt}
+          widths={widths}
+          sizes={sizes}
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          class="only-dark"
+          src={photoFor(person.photo.dark)}
+          alt={person.photo.alt}
+          widths={widths}
+          sizes={sizes}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="hero__badge">
+        <span class="hero__badge-icon" aria-hidden="true"><Icon name="briefcase" size={20} /></span>
+        <span class="hero__badge-text">
+          <span class="hero__badge-value">{years.value}</span>
+          <span class="hero__badge-label t-caption">{years.label}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-18);
+    align-items: center;
+  }
+
+  /* Text stack: 20 px between items (design-system §5), more before the buttons and the meta row (preview 10). */
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .hero__name {
+    color: var(--color-text-heading);
+    text-wrap: wrap; /* normal line breaks, as in previews 10 and 20 (headings are balanced by default) */
+  }
+
+  .hero__title {
+    color: var(--color-link);
+  }
+
+  .hero__intro {
+    max-inline-size: 540px;
+    color: var(--color-text-body);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+  }
+
+  .hero__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .hero__location {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: var(--space-2);
+    color: var(--color-text-secondary);
+  }
+
+  /* Photo frame + offset outline (behind) + floating card. */
+  .hero__photo {
+    position: relative;
+    isolation: isolate;
+    justify-self: end;
+    inline-size: min(100%, 440px);
+  }
+
+  .hero__photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translate(20px, 20px);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xl);
+  }
+
+  .hero__frame {
+    aspect-ratio: 11 / 12;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-surface);
+  }
+
+  .hero__frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .hero__badge {
+    position: absolute;
+    inset-inline-start: -32px;
+    inset-block-end: var(--space-8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero__badge-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+  }
+
+  .hero__badge-text {
+    display: grid;
+  }
+
+  .hero__badge-value {
+    font-size: var(--text-body-l-size);
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+
+  .hero__badge .hero__badge-label {
+    line-height: 16px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Tablet: 60 / 40. */
+  @media (max-width: 1023px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--space-10);
+    }
+
+    .hero__photo {
+      inline-size: 100%;
+    }
+
+    /* The smaller photo would have the card over the chin: show it only from 1024 px (owner decision, after Phase 11). */
+    .hero__badge {
+      display: none;
+    }
+  }
+
+  /* Mobile: one column, photo 176 × 176 on top, no outline or floating card, buttons full width. */
+  @media (max-width: 639px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .hero__photo {
+      order: -1;
+      justify-self: start;
+      inline-size: 176px;
+    }
+
+    .hero__photo::before {
+      display: none;
+    }
+
+    .hero__frame {
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+    }
+
+    .hero__text {
+      align-items: stretch;
+    }
+
+    .hero__text > p {
+      align-self: flex-start;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+    }
+
+    .hero__actions .btn {
+      inline-size: 100%;
+    }
+  }
+</style>

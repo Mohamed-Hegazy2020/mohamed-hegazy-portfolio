@@ -1,0 +1,155 @@
+/*
+ * Global styles: tokens, fonts, reset, base elements, focus and motion rules.
+ * Rules: only token variables (no hard-coded colours, sizes from --text-* / --space-*),
+ * CSS logical properties only (Arabic-ready), see docs/design-system.md.
+ */
+
+/* Approved design tokens (light + dark + mobile type scale). */
+@import '../../assets/tokens/design-tokens.css';
+
+/* I3: Inter, self-hosted, Latin only, the 4 approved weights. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+
+/* Mobile navbar is 64 px below 1024 (design-system §9). Used by the anchor offset (scroll-margin) and the navbar. */
+@media (max-width: 1023px) {
+  :root {
+    --navbar-height: 64px;
+  }
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+ * Anchor targets (sections, the skip-link target, form fields) stop below the sticky navbar.
+ * scroll-margin on the targets, not scroll-padding on <html>: with scroll-padding the browser treats the
+ * navbar area as covered, so focusing a navbar item while scrolled down jumps the page to the top.
+ */
+[id] {
+  scroll-margin-block-start: var(--navbar-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-block-size: 100vh;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  font-weight: var(--text-body-weight);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text-heading);
+  font-weight: var(--text-h2-weight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--easing);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Focus (design-system §17) ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- Reduced motion (design-system §17) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

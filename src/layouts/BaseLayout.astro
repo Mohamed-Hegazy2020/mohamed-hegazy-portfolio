@@ -1,0 +1,85 @@
+---
+/**
+ * Page shell: <head> (meta, Open Graph, favicons), the no-flash theme script, the skip link.
+ * Text comes from content.ui.meta (website-structure.md §9).
+ */
+import '../styles/global.css';
+import '../styles/utilities.css';
+import { assetUrl, content } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Set to false on pages that have no #main target (never the case today). */
+  skipLink?: boolean;
+  /** Error pages (404): ask search engines not to index them, and give no canonical address. */
+  noindex?: boolean;
+}
+
+const { meta, skipLink: skipLinkText } = content.ui;
+const { title = meta.title, description = meta.description, skipLink = true, noindex = false } = Astro.props;
+
+const site = Astro.site;
+const canonical = site && !noindex ? new URL(Astro.url.pathname, site).toString() : undefined;
+const ogImagePath = assetUrl(meta.ogImage);
+const ogImage = site ? new URL(ogImagePath, site).toString() : ogImagePath;
+---
+
+<!doctype html>
+<html lang={meta.lang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!--
+      No-flash theme (design-system §18): runs before the first paint.
+      Same rule as resolveTheme() in src/lib/theme.ts — keep both in sync.
+    -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var stored = null;
+        try {
+          stored = window.localStorage.getItem('mh-theme');
+        } catch (e) {}
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        root.setAttribute('data-theme', theme);
+        root.classList.add('js');
+      })();
+    </script>
+
+    <link rel="icon" href={assetUrl('assets/favicon/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={assetUrl('assets/favicon/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={assetUrl('assets/favicon/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={assetUrl('assets/favicon/favicon-16.png')} type="image/png" sizes="16x16" />
+    <link rel="icon" href={assetUrl('assets/favicon/favicon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={assetUrl('assets/favicon/apple-touch-icon.png')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.title} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    {skipLink && <a class="skip-link" href="#main">{skipLinkText}</a>}
+    <slot />
+  </body>
+</html>

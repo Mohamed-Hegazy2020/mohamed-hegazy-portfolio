@@ -1,0 +1,276 @@
+---
+/**
+ * Navbar (website-structure.md §2, design-system.md §9).
+ * Desktop ≥ 1024: 72 px — monogram + name · 5 links (scroll-spy) · theme toggle 40 + Download CV (primary md).
+ * Mobile < 1024: 64 px — monogram 36 + name · theme toggle 44 + menu button 44; the panel drops from the top.
+ * Sticky; the bottom border appears after scrolling 8 px (sentinel watched by src/scripts/nav.ts).
+ * All text comes from site-content.json (person.shortName, ui.nav, ui.downloadCv).
+ */
+import { assetUrl, content } from '../lib/content';
+import MobileMenu from './MobileMenu.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+import IconButton from './ui/IconButton.astro';
+import Logo from './ui/Logo.astro';
+
+const { nav, downloadCv } = content.ui;
+const cvUrl = assetUrl(content.person.cvFile);
+---
+
+<div class="nav-sentinel" data-nav-sentinel aria-hidden="true"></div>
+
+<header class="navbar" data-navbar>
+  <div class="navbar__bar">
+    <a class="navbar__brand" href="#home">
+      <Logo size={40} />
+      <span class="navbar__name">{content.person.shortName}</span>
+    </a>
+
+    <nav class="navbar__links" aria-label={nav.ariaLabel} data-nav-desktop>
+      <ul>
+        {
+          nav.links.map((link) => (
+            <li>
+              <a class="navbar__link" href={`#${link.target}`} data-spy-link={link.target}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="navbar__actions" data-nav-desktop-actions>
+      <ThemeToggle size={40} />
+      <Button class="navbar__cv" size="md" icon="download" href={cvUrl} download>{downloadCv}</Button>
+      <IconButton
+        label={nav.openMenu}
+        class="navbar__menu-btn requires-js"
+        data-menu-button
+        data-label-open={nav.openMenu}
+        data-label-close={nav.closeMenu}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="navbar__menu-icon navbar__menu-icon--open"><Icon name="menu" size={20} /></span>
+        <span class="navbar__menu-icon navbar__menu-icon--close"><Icon name="x" size={20} /></span>
+      </IconButton>
+    </div>
+  </div>
+
+  <MobileMenu />
+</header>
+
+<div class="nav-overlay" data-nav-overlay aria-hidden="true"></div>
+
+<script>
+  import '../scripts/nav';
+  import '../scripts/scroll-spy';
+</script>
+
+<style is:global>
+  /* 8 px tall marker at the very top of the page: once it has scrolled away, the border shows. */
+  .nav-sentinel {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: 8px;
+    pointer-events: none;
+  }
+
+  .navbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-navbar);
+    block-size: var(--navbar-height);
+    background: var(--color-bg-surface);
+    border-block-end: 1px solid transparent;
+    transition: border-color var(--duration-fast) var(--easing);
+  }
+
+  .navbar[data-scrolled],
+  .navbar[data-menu-open] {
+    border-block-end-color: var(--color-border);
+  }
+
+  .navbar[data-menu-open] {
+    z-index: var(--z-menu);
+  }
+
+  .navbar__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    block-size: 100%;
+    inline-size: 100%;
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .navbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 44px; /* touch target (website-structure §7); the bar is 64 / 72 px, nothing moves */
+    color: var(--color-text-heading);
+    text-decoration: none;
+    margin-inline-end: auto;
+  }
+
+  .navbar__brand:hover {
+    color: var(--color-text-heading);
+  }
+
+  .navbar__name {
+    font-size: var(--text-body-size);
+    line-height: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .navbar__links {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    block-size: 100%;
+  }
+
+  .navbar__links ul {
+    display: flex;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .navbar__link {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+    font-size: var(--text-nav-size);
+    line-height: var(--text-nav-line);
+    font-weight: var(--text-nav-weight);
+    color: var(--color-text-body);
+    text-decoration: none;
+    transition:
+      color var(--duration-fast) var(--easing),
+      box-shadow var(--duration-fast) var(--easing);
+  }
+
+  .navbar__link:hover {
+    color: var(--color-text-heading);
+  }
+
+  .navbar__link[aria-current='true'] {
+    color: var(--color-text-heading);
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+
+  .navbar__links li {
+    display: flex;
+  }
+
+  .navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-inline-start: auto;
+  }
+
+  .navbar__menu-btn {
+    display: none;
+  }
+
+  .navbar__menu-btn[aria-expanded='true'] {
+    background: var(--color-bg-raised);
+  }
+
+  .navbar__menu-icon {
+    display: inline-flex;
+  }
+
+  .navbar__menu-btn[aria-expanded='false'] .navbar__menu-icon--close,
+  .navbar__menu-btn[aria-expanded='true'] .navbar__menu-icon--open {
+    display: none;
+  }
+
+  /* Page behind the open menu. */
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: var(--color-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-base) var(--easing),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .nav-overlay[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Sections reached from the mobile menu get focus (keyboard users continue from there); no ring on them. */
+  [data-nav-target]:focus {
+    outline: none;
+  }
+
+  /* Mobile and tablet: < 1024 px. */
+  @media (max-width: 1023px) {
+    .navbar__links,
+    .navbar__cv {
+      display: none;
+    }
+
+    .navbar__brand .logo {
+      inline-size: 36px;
+    }
+
+    .navbar__name {
+      font-size: var(--text-nav-size);
+      line-height: 22px;
+    }
+
+    .navbar__actions {
+      gap: var(--space-2);
+    }
+
+    .navbar__menu-btn {
+      display: inline-flex;
+    }
+
+    :root:not(.js) .navbar__menu-btn {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .navbar__bar {
+      padding-inline: var(--space-5);
+    }
+  }
+
+  /* Very narrow phones (320–359): a little less space so the name stays on one line. */
+  @media (max-width: 359px) {
+    .navbar__bar {
+      gap: var(--space-2);
+      padding-inline: var(--space-4);
+    }
+
+    .navbar__brand {
+      gap: var(--space-2);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav-overlay {
+      display: none;
+    }
+  }
+</style>
